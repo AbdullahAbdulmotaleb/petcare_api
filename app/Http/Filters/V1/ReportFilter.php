@@ -9,7 +9,9 @@ class ReportFilter extends QueryFilter
         'user_id',
         'type',
         'city',
-        'species'
+        'species',
+        'breed',
+        'sex',
     ];
 
     public function moderation_status(string $value): void
@@ -24,17 +26,27 @@ class ReportFilter extends QueryFilter
 
     public function type(string $value): void
     {
-        $this->builder->where('type', 'LIKE', "%{$value}%");
+        $this->builder->where('type', 'ILIKE', "%{$value}%");
     }
 
     public function city(string $value): void
     {
-        $this->builder->where('city', 'LIKE', "%{$value}%");
+        $this->builder->where('city', 'ILIKE', "%{$value}%");
     }
 
     public function species(string $value): void
     {
-        $this->builder->where('species', 'LIKE', "%{$value}%");
+        $this->builder->where('species', 'ILIKE', "%{$value}%");
+    }
+
+    public function breed(string $value): void
+    {
+        $this->builder->where('breed', 'ILIKE', "%{$value}%");
+    }
+
+    public function sex(string $value): void
+    {
+        $this->builder->where('sex', $value);
     }
 
 }

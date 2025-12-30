@@ -8,6 +8,7 @@ class ShelterFilter extends QueryFilter
         'user_id',
         'city',
         'moderation_status',
+        'name',
     ];
 
     public function user_id(string $value): void
@@ -17,7 +18,12 @@ class ShelterFilter extends QueryFilter
 
     public function city(string $value): void
     {
-        $this->builder->where('city', 'like', "%{$value}%");
+        $this->builder->where('city', 'ILIKE', "%{$value}%");
+    }
+
+    public function name(string $value): void
+    {
+        $this->builder->where('name', 'ILIKE', "%{$value}%");
     }
 
     public function moderation_status(string $value): void

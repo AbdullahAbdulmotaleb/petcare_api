@@ -18,12 +18,12 @@ class ClinicFilters extends QueryFilter
 
     public function city(string $value): void
     {
-        $this->builder->where('city', 'like', "%{$value}%");
+        $this->builder->where('city', 'ILIKE', "%{$value}%");
     }
 
     public function name(string $value): void
     {
-        $this->builder->where('name', 'like', "%{$value}%");
+        $this->builder->where('name', 'ILIKE', "%{$value}%");
     }
 
     public function moderation_status(string $value): void

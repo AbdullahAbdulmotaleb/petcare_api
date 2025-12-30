@@ -21,6 +21,11 @@ class AdoptionFilter extends QueryFilter
         'pet_id',
         'title',
         'sort',
+        'species',
+        'breed',
+        'sex',
+        'age',
+        'city',
     ];
 
     /**
@@ -52,7 +57,7 @@ class AdoptionFilter extends QueryFilter
 
     public function title($value)
     {
-        $this->builder->where('title', 'LIKE', "%{$value}%");
+        $this->builder->where('title', 'ILIKE', "%{$value}%");
     }
 
     /**
@@ -70,5 +75,40 @@ class AdoptionFilter extends QueryFilter
         } elseif ($value === 'older') {
             $this->builder->orderBy('created_at', 'asc');
         }
+    }
+
+    public function species(string $value): void
+    {
+        $this->builder->whereHas('pet', function ($query) use ($value) {
+            $query->where('species', 'ILIKE', "%{$value}%");
+        });
+    }
+
+    public function breed(string $value): void
+    {
+        $this->builder->whereHas('pet', function ($query) use ($value) {
+            $query->where('breed', 'ILIKE', "%{$value}%");
+        });
+    }
+
+    public function sex(string $value): void
+    {
+        $this->builder->whereHas('pet', function ($query) use ($value) {
+            $query->where('sex', $value);
+        });
+    }
+
+    public function age(string $value): void
+    {
+        $this->builder->whereHas('pet', function ($query) use ($value) {
+            $query->where('age', $value);
+        });
+    }
+
+    public function city(string $value): void
+    {
+        $this->builder->whereHas('user', function ($query) use ($value) {
+            $query->where('city', 'ILIKE', "%{$value}%");
+        });
     }
 }
