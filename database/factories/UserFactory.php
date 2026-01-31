@@ -36,10 +36,12 @@ class UserFactory extends Factory
         ];
 
         return [
-            'name' => fake()->unique()->name(),
+            // Username must match frontend/backend rules (3-20 chars, letters/numbers and . _ -)
+            'name' => fake()->unique()->regexify('[A-Za-z0-9._-]{3,20}'),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
+            // Seeded password that complies with Password::defaults(): min 8, mixedCase, numbers, symbols
+            'password' => static::$password ??= Hash::make('P@ssw0rd!'),
             'remember_token' => Str::random(10),
 
             // Required contact/location fields (added to satisfy migration constraints)

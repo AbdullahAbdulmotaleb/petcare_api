@@ -8,6 +8,7 @@ use App\Models\Pet;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -37,8 +38,9 @@ class DatabaseSeeder extends Seeder
 
         // Optional: keep one admin/test user (previous behavior)
         User::factory()->create([
-            'name' => 'Test User',
+            'name' => 'testuser',
             'email' => 'test@example.com',
+            'password' => Hash::make('P@ssw0rd!'),
         ]);
 
         // SEED CLINICS (VETS)
